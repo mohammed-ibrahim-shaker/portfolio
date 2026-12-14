@@ -119,6 +119,32 @@
     });
   }
 
+  /* ---------- stagger the rows of lists that reveal in groups ---------- */
+  [].slice.call(document.querySelectorAll('.svc')).forEach(function (list) {
+    [].slice.call(list.children).forEach(function (li, i) { li.style.setProperty('--i', i); });
+  });
+  [].slice.call(document.querySelectorAll('.facts')).forEach(function (list) {
+    [].slice.call(list.children).forEach(function (row, i) { row.style.setProperty('--i', i); });
+  });
+
+  /* ---------- a hairline that fills as the page is read ---------- */
+  var bar = document.querySelector('.scroll-progress i');
+  if (bar) {
+    var pTick = false;
+    var paintBar = function () {
+      var sy = window.pageYOffset || doc.scrollTop || 0;
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var v = Math.max(0, Math.min(1, sy / max));
+      bar.style.transform = 'scaleX(' + v.toFixed(4) + ')';
+      pTick = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (pTick) return; pTick = true; requestAnimationFrame(paintBar);
+    }, { passive: true });
+    window.addEventListener('resize', paintBar, { passive: true });
+    paintBar();
+  }
+
   /* ---------- sticky section labels: progress-driven number shift ---------- */
   var secs = [].slice.call(document.querySelectorAll('.sec'));
   if (secs.length && 'IntersectionObserver' in window) {

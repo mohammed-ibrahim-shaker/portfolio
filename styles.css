@@ -308,6 +308,18 @@ html[lang="en"] .nav-en{display:none}
   .js .hero-foot{opacity:1 !important}
 }
 
+/* ---------- scroll progress ---------- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:90;pointer-events:none}
+.scroll-progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:100% 50%;
+  background:linear-gradient(90deg,#B5432A,var(--accent));opacity:.9;transition:opacity .4s}
+html[lang="en"] .scroll-progress i{transform-origin:0 50%}
+
+/* ---------- section motion ---------- */
+.js .svc li{transition-delay:calc(var(--i,0) * 60ms)}
+.js .facts > div{transition-delay:calc(var(--i,0) * 40ms)}
+.js .about-main .big-p{transform:translateY(38px);transition:opacity 1s var(--ease),transform 1.15s var(--ease)}
+.js .about-main .big-p.in{transform:none}
+
 /* ---------- strip ---------- */
 .strip{
   border-block:1px solid var(--line-2);padding-block:15px;overflow:hidden;direction:ltr;
